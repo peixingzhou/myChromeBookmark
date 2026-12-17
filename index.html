@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>书签管理器</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand">书签<span>管理器</span></div>
+      <div class="sidebar-tree" id="folderTree"></div>
+      <div class="sidebar-footer">
+        <button id="newFolderBtn" class="text-btn">新建文件夹</button>
+      </div>
+    </aside>
+
+    <main id="main">
+      <header id="topbar">
+        <div id="breadcrumb">全部书签</div>
+        <div class="view-toggle" id="viewToggle">
+          <button data-view="grid" class="active">网格</button>
+          <button data-view="list">列表</button>
+        </div>
+        <div class="fold-controls" id="foldControls">
+          <button id="expandAllBtn" class="text-btn" title="展开所有文件夹">全部展开</button>
+          <button id="collapseAllBtn" class="text-btn" title="折叠所有文件夹">全部折叠</button>
+        </div>
+        <div class="topbar-actions">
+          <input id="search" type="search" placeholder="搜索标题、网址、标签…">
+          <button id="addBtn" class="btn primary">新建书签</button>
+          <button id="addFolderBtn" class="btn">新建文件夹</button>
+          <div class="menu" id="moreMenu">
+            <button id="moreBtn" class="btn">更多 ▾</button>
+            <div class="menu-panel" id="morePanel" hidden>
+              <button class="menu-item" id="importBtn">导入</button>
+              <button class="menu-item" id="exportBtn">导出</button>
+              <button class="menu-item" id="dupBtn">查重</button>
+              <div class="menu-sep"></div>
+              <button class="menu-item" id="exportTagsBtn">导出标签</button>
+              <button class="menu-item" id="importTagsBtn">导入标签</button>
+              <div class="menu-sep"></div>
+              <button class="menu-item danger" id="emptyFolderBtn">删除空文件夹</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div id="tagFilterBar" class="tag-filter-bar" hidden>
+        <span class="tag-filter-label">标签筛选：</span>
+        <span class="tag-filter-name" id="tagFilterName"></span>
+        <button id="tagFilterClear" class="tag-filter-clear" title="清除标签筛选">✕</button>
+      </div>
+
+      <div class="list-header list-row" id="listHeader" hidden>
+        <div class="col-check"></div>
+        <div class="col-main">标题 / 网址</div>
+        <div class="col-folder">所在文件夹</div>
+        <div class="col-time">添加时间</div>
+        <div class="col-actions"></div>
+      </div>
+
+      <div id="list"></div>
+
+      <div id="empty" class="empty" hidden>
+        <p class="empty-title">这里还没有书签</p>
+        <p class="empty-sub">点击右上角「新建书签」，或把网址拖到左侧文件夹。</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="bulkbar" class="bulkbar" hidden>
+    <span id="bulkCount"></span>
+    <button id="bulkMove" class="btn sm">移动到…</button>
+    <button id="bulkDelete" class="btn sm danger">删除</button>
+  </div>
+
+  <div id="modal" class="modal-overlay" hidden>
+    <div class="modal" id="modalBox"></div>
+  </div>
+
+  <input type="file" id="fileInput" accept=".html,.htm,text/html" hidden>
+  <input type="file" id="tagFileInput" accept=".json,application/json" hidden>
+
+  <script type="module" src="index.js"></script>
+</body>
+</html>

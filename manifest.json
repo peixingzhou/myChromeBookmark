@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "书签管理器",
+  "version": "1.0.0",
+  "description": "更直观、更高效的书签管理：扁平列表、文件夹树、批量整理、导入导出。",
+  "permissions": ["bookmarks", "storage"],
+  "action": {
+    "default_title": "打开书签管理器"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
